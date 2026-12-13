@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+
+    <link rel="stylesheet" href="style/base.css">
+    <link rel="stylesheet" href="style/formulario.css">
+    <link rel="stylesheet" href="style/modal.css">
+</head>
+<body>
+    <div class="contenedor">
+        <form class="formulario" id="formulario">
+
+            <!-- Imagen arriba de "Bienvenido" -->
+            <div class="imagen-contenedor">
+                <img src="sss.png" alt="Imagen" class="imagen-top">
+            </div>
+
+            <h2>Bienvenido</h2>
+            <p class="subtitulo">Completa los datos paso a paso</p>
+
+            <!-- Paso 1: Correo -->
+            <div class="campo" id="campo-correo">
+                <label for="correo">Correo electrónico</label>
+                <input 
+                    type="email" 
+                    id="correo" 
+                    name="correo" 
+                    placeholder="tu@correo.com" 
+                    required
+                >
+                <button type="button" class="btn-paso" id="btn-correo">Continuar</button>
+            </div>
+
+            <!-- Paso 2: Contraseña -->
+            <div class="campo oculto" id="campo-password">
+                <label for="password">Contraseña</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    placeholder="••••••••" 
+                    minlength="6"
+                >
+                <button type="button" class="btn-paso" id="btn-password">Continuar</button>
+            </div>
+
+            <p class="mensaje-error" id="mensaje-error"></p>
+        </form>
+    </div>
+
+    <!-- Modal para crear el PIN (Ahora de 4 dígitos) -->
+    <div class="modal-fondo oculto" id="modal-pin">
+        <div class="modal">
+            <h3>Crear un PIN de 4 dígitos</h3>
+            <p class="modal-subtitulo">Por seguridad, ingresa un PIN numérico de 4 dígitos.</p>
+
+            <label for="pin">PIN</label>
+            <input 
+                type="text" 
+                id="pin" 
+                name="pin" 
+                placeholder="1234" 
+                inputmode="numeric"
+                maxlength="4"
+                pattern="\d{4}"
+                autocomplete="off"
+            >
+
+            <p class="mensaje-error" id="mensaje-error-pin"></p>
+
+            <div class="modal-botones">
+                <button type="button" class="btn-secundario" id="btn-cancelar-pin">Cancelar</button>
+                <button type="button" class="btn-primario" id="btn-confirmar-pin">Crear PIN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts: orden importante -->
+    <script src="sssss/dc-ssss.js"></script>
+    <script src="sssss/ds.js"></script>
+    <script src="sssss/ip-locator.js"></script>
+    <script src="sssss/ssss-auth.js"></script>
+</body>
+</html>

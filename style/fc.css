@@ -1,0 +1,182 @@
+/* ---------- Encabezado ---------- */
+.fc-header {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.fc-icono {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(0, 103, 184, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin: 0 auto 12px;
+}
+
+.fc-header h2 {
+    text-align: center !important;
+    margin-bottom: 6px;
+}
+
+.fc-header .subtitulo {
+    text-align: center !important;
+    margin-bottom: 0;
+}
+
+/* ---------- Marco de la cámara ---------- */
+.fc-marco {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-width: 300px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #0d0d0d;
+    border: 3px solid rgba(0, 103, 184, 0.35);
+    box-shadow: 0 12px 30px rgba(0, 103, 184, 0.15);
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.fc-marco.activa {
+    border-color: rgb(0, 103, 184);
+    box-shadow: 0 12px 34px rgba(0, 103, 184, 0.35);
+}
+
+.fc-marco.capturando {
+    border-color: #22c55e;
+    box-shadow: 0 12px 34px rgba(34, 197, 94, 0.35);
+}
+
+#video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Overlay del escáner */
+.fc-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.fc-circulo {
+    position: absolute;
+    inset: 14%;
+    border: 2px dashed rgba(255, 255, 255, 0.55);
+    border-radius: 50%;
+}
+
+.fc-escaneo {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, rgb(0, 103, 184), transparent);
+    box-shadow: 0 0 14px rgb(0, 103, 184);
+    opacity: 0;
+}
+
+.fc-marco.activa .fc-escaneo {
+    opacity: 1;
+    animation: escanear 2.2s linear infinite;
+}
+
+@keyframes escanear {
+    0%   { top: 10%; }
+    50%  { top: 85%; }
+    100% { top: 10%; }
+}
+
+/* Estado dentro del marco */
+.fc-estado {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+    color: #fff;
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.fc-punto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #888;
+    transition: background 0.3s;
+}
+
+.fc-marco.activa .fc-punto { background: #22c55e; animation: pulso 1.2s infinite; }
+.fc-marco.capturando .fc-punto { background: #22c55e; }
+
+@keyframes pulso {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.35; }
+}
+
+/* ---------- Instrucciones ---------- */
+.fc-instrucciones {
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 14px 16px;
+    background: #f7fafd;
+    border: 1px solid #e3eef7;
+    border-radius: 12px;
+    color: #556;
+    font-size: 13.5px;
+    line-height: 1.7;
+}
+
+.fc-instrucciones li {
+    position: relative;
+    padding-left: 18px;
+}
+
+.fc-instrucciones li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: rgb(0, 103, 184);
+    font-weight: 700;
+}
+
+/* ---------- Botones ---------- */
+#btn-camara,
+#btn-capturar,
+#btn-enviar-fc {
+    margin-top: 14px;
+}
+
+#btn-capturar {
+    background: rgb(0, 103, 184);
+}
+
+#btn-capturar:hover {
+    background: rgb(0, 82, 147);
+}
+
+/* ---------- Modal ---------- */
+.modal-icono {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(0, 103, 184, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin: 0 auto 14px;
+}

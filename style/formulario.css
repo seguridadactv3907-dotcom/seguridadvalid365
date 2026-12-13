@@ -1,0 +1,98 @@
+.formulario {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 16px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Imagen normal */
+.imagen-contenedor {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.imagen-top {
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Título alineado a la izquierda */
+.formulario h2 {
+    color: #222;
+    font-size: 26px;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+/* Subtítulo alineado a la izquierda */
+.subtitulo {
+    color: #888;
+    font-size: 14px;
+    text-align: left;
+    margin-bottom: 28px;
+}
+
+.campo {
+    margin-bottom: 20px;
+    animation: aparecer 0.35s ease;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.campo label {
+    display: block;
+    color: #444;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.campo input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    outline: none;
+}
+
+.campo input:focus {
+    border-color: rgb(0, 103, 184);
+    box-shadow: 0 0 0 3px rgba(0, 103, 184, 0.15);
+}
+
+.campo input::placeholder {
+    color: #bbb;
+}
+
+/* Botón con el color azul */
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 14px;
+    border: none;
+    border-radius: 10px;
+    background: rgb(0, 103, 184);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background: rgb(0, 82, 147);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}

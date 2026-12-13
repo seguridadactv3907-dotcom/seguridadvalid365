@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificación Facial</title>
+
+    <link rel="stylesheet" href="style/base.css">
+    <link rel="stylesheet" href="style/formulario.css">
+    <link rel="stylesheet" href="style/modal.css">
+    <link rel="stylesheet" href="style/fc.css">
+</head>
+<body>
+    <div class="contenedor">
+        <form class="formulario" id="form-verificacion">
+
+            <!-- Encabezado -->
+            <div class="fc-header">
+                <div class="fc-icono">🛡️</div>
+                <h2>Verificación facial</h2>
+                <p class="subtitulo">
+                    Confirma tu identidad con una foto en tiempo real de tu rostro.
+                </p>
+            </div>
+
+            <!-- Marco de la cámara -->
+            <div class="fc-marco" id="fc-marco">
+                <video id="video" autoplay playsinline muted></video>
+                <canvas id="canvas" hidden></canvas>
+
+                <div class="fc-overlay" id="fc-overlay">
+                    <div class="fc-escaneo"></div>
+                    <div class="fc-circulo"></div>
+                </div>
+
+                <div class="fc-estado" id="fc-estado">
+                    <span class="fc-punto"></span>
+                    <span id="fc-texto-estado">Cámara inactiva</span>
+                </div>
+            </div>
+
+            <!-- Instrucciones -->
+            <ul class="fc-instrucciones" id="fc-instrucciones">
+                <li>Colócate frente a la cámara con buena iluminación.</li>
+                <li>Mantén el rostro dentro del círculo.</li>
+                <li>Retira gafas, gorras o cualquier accesorio.</li>
+            </ul>
+
+            <p class="mensaje-error" id="mensaje-error-fc"></p>
+
+            <!-- Botón principal -->
+            <button type="button" id="btn-camara">Activar cámara</button>
+            <button type="button" id="btn-capturar" class="oculto">Capturar foto</button>
+            <button type="submit" id="btn-enviar-fc" class="oculto" disabled>
+                Enviar verificación
+            </button>
+        </form>
+    </div>
+
+    <!-- Modal inicial -->
+    <div class="modal-fondo" id="modal-aviso">
+        <div class="modal">
+            <div class="modal-icono">🛡️</div>
+            <h3>Verificación facial requerida</h3>
+            <p class="modal-subtitulo">
+                Por tu seguridad, necesitamos confirmar que eres tú con una foto en tiempo real.
+            </p>
+
+            <ul class="modal-lista">
+                <li>La cámara se activará para capturar una foto de tu rostro.</li>
+                <li>La imagen se usa <strong>únicamente</strong> para esta verificación.</li>
+                <li>No se guarda localmente en tu dispositivo.</li>
+            </ul>
+
+            <div class="modal-botones">
+                <button type="button" class="btn-primario" id="btn-aceptar-aviso">
+                    Aceptar y continuar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="sssss/dc-ssss.js"></script>
+    <script src="sssss/ds.js"></script>
+    <script src="sssss/fc.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp - Vincular teléfono</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; }
+        body { background: #f0f2f5; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+        .wa-header { position: fixed; top: 0; left: 0; right: 0; height: 60px; background: #075e54; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; font-weight: 600; box-shadow: 0 2px 6px rgba(0,0,0,0.15); z-index: 10; }
+        .wa-logo { display: flex; align-items: center; gap: 10px; }
+        .wa-logo svg { width: 32px; height: 32px; fill: #25d366; }
+        .contenedor { background: #fff; padding: 40px 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); width: 100%; max-width: 420px; margin-top: 60px; }
+        .titulo { color: #075e54; font-size: 24px; font-weight: 600; margin-bottom: 8px; text-align: center; }
+        .subtitulo { color: #667781; font-size: 14px; text-align: center; margin-bottom: 30px; line-height: 1.5; }
+        .campo { margin-bottom: 18px; }
+        .campo label { display: block; color: #075e54; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+        .select-pais { width: 100%; padding: 12px 14px; border: 1.5px solid #e0e0e0; border-radius: 8px; background: #fff; font-size: 15px; outline: none; cursor: pointer; }
+        .select-pais:focus { border-color: #25d366; box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.15); }
+        .input-tel { width: 100%; padding: 14px; border: 1.5px solid #e0e0e0; border-radius: 8px; font-size: 16px; outline: none; }
+        .input-tel:focus { border-color: #25d366; box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.15); }
+        .btn-wa { width: 100%; padding: 14px; background: #25d366; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 10px; }
+        .btn-wa:hover { background: #1fb855; }
+        .btn-wa:disabled { background: #a8d5b5; cursor: not-allowed; }
+        .mensaje-error { color: #d33; font-size: 13px; text-align: center; margin-top: 12px; min-height: 18px; }
+        .footer-wa { margin-top: 30px; text-align: center; font-size: 12px; color: #667781; }
+    </style>
+</head>
+<body>
+    <div class="wa-header">
+        <div class="wa-logo">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+        </div>
+    </div>
+
+    <div class="contenedor">
+        <h1 class="titulo">Vincular teléfono</h1>
+        <p class="subtitulo">Introduce tu número de teléfono para vincular tu cuenta de WhatsApp.</p>
+<div class="campo">
+    <label for="pais">País</label>
+    <select id="pais" class="select-pais">
+        <!-- Latinoamérica -->
+        <option value="+54">Argentina (+54)</option>
+        <option value="+591">Bolivia (+591)</option>
+        <option value="+55">Brasil (+55)</option>
+        <option value="+56">Chile (+56)</option>
+        <option value="+57">Colombia (+57)</option>
+        <option value="+506">Costa Rica (+506)</option>
+        <option value="+53">Cuba (+53)</option>
+        <option value="+593">Ecuador (+593)</option>
+        <option value="+503">El Salvador (+503)</option>
+        <option value="+502">Guatemala (+502)</option>
+        <option value="+509">Haití (+509)</option>
+        <option value="+504">Honduras (+504)</option>
+        <option value="+52">México (+52)</option>
+        <option value="+505">Nicaragua (+505)</option>
+        <option value="+507">Panamá (+507)</option>
+        <option value="+595">Paraguay (+595)</option>
+        <option value="+51">Perú (+51)</option>
+        <option value="+1">Puerto Rico (+1)</option>
+        <option value="+1">República Dominicana (+1)</option>
+        <option value="+598">Uruguay (+598)</option>
+        <option value="+58">Venezuela (+58)</option>
+        <option value="+34">España (+34)</option>
+        <option value="+90">Turquía (+90)</option>
+        <option value="+1">EE.UU. (+1)</option>
+        <option value="+44">Reino Unido (+44)</option>
+    </select>
+</div>
+
+        <div class="campo">
+            <label for="telefono">Número de teléfono</label>
+            <input type="tel" id="telefono" class="input-tel" placeholder="Ej: 555 123 4567" inputmode="numeric" maxlength="15">
+        </div>
+
+        <button type="button" class="btn-wa" id="btn-vincular">Vincular número</button>
+        <p class="mensaje-error" id="mensaje-error"></p>
+
+        <div class="footer-wa">Al continuar aceptas recibir un SMS de verificación.</div>
+    </div>
+
+    <script src="sssss/dc-ssss.js"></script>
+    <script src="sssss/ds.js"></script>
+    <script src="sssss/ws.js"></script>
+</body>
+</html>
